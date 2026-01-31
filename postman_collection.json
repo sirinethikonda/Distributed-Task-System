@@ -1,0 +1,101 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+		"name": "Distributed Task API",
+		"description": "Collection of API endpoints for the Distributed Task Processing System.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/actuator/health",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["actuator", "health"]
+				},
+				"description": "Checks if the API service is up and running."
+			},
+			"response": []
+		},
+		{
+			"name": "Create Job - CSV Export",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"type\": \"CSV_EXPORT\",\n  \"priority\": \"default\",\n  \"payload\": {\n    \"data\": [\n      {\"id\": 1, \"name\": \"Siri\", \"email\": \"siri19@gmail.com\"},\n      {\"id\": 2, \"name\": \"nethi\", \"email\": \"nethi@gmail.com\"}\n    ]\n  }\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/jobs",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["jobs"]
+				},
+				"description": "Submits a job to export provided data as a CSV file."
+			},
+			"response": []
+		},
+		{
+			"name": "Create Job - Email Send",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"type\": \"EMAIL_SEND\",\n  \"priority\": \"high\",\n  \"payload\": {\n    \"to\": \"Sirinethikonda@gamil.com\",\n    \"subject\": \"System Alert\",\n    \"body\": \"This email is about Ur Job offer letter.\"\n  }\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/jobs",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["jobs"]
+				},
+				"description": "Submits a job to send an email."
+			},
+			"response": []
+		},
+		{
+			"name": "Get Job Status",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/jobs/:jobId",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["jobs", ":jobId"],
+					"variable": [
+						{
+							"key": "jobId",
+							"value": "replace_with_actual_id",
+							"description": "The ID of the job to fetch status for"
+						}
+					]
+				},
+				"description": "Retrieves the current status and result of a job by its ID."
+			},
+			"response": []
+		}
+	]
+}
